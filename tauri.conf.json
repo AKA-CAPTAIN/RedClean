@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "RedClean",
+  "version": "0.1.0",
+  "identifier": "com.redclean.app",
+  "build": { "frontendDist": "./ui" },
+  "app": {
+    "withGlobalTauri": false,
+    "security": {
+      "csp": "default-src 'self' https://www.reddit.com https://reddit.com https://*.reddit.com https://*.redd.it https://*.redditmedia.com https://*.redditstatic.com data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.reddit.com https://reddit.com https://*.reddit.com; style-src 'self' 'unsafe-inline' https://www.reddit.com https://*.reddit.com https://*.redditstatic.com; img-src 'self' data: blob: https://*.reddit.com https://*.redd.it https://*.redditmedia.com https://*.redditstatic.com; media-src 'self' blob: data: https://*.redditmedia.com https://*.redd.it https://*.reddit.com; connect-src 'self' https://www.reddit.com https://*.reddit.com https://*.redditmedia.com https://*.redditstatic.com wss://*.reddit.com;"
+    }
+  },
+  "bundle": { "active": true, "targets": ["nsis"], "icon": ["icons/icon.ico"] }
+}
