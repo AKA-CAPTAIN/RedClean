@@ -21,18 +21,9 @@ fn main() {
                 .expect("invalid Reddit URL");
             let privacy_script = r#"
 (() => {
-  const removePromoted = () => {
-    document.querySelectorAll(
-      'shreddit-ad-post, [data-adclicklocation], [data-testid="promoted-post"], [slot="ad"]'
-    ).forEach(el => el.remove());
-  };
-  removePromoted();
-  if (document.documentElement) {
-    new MutationObserver(removePromoted).observe(document.documentElement, {
-      childList: true,
-      subtree: true
-    });
-  }
+  const style = document.createElement('style');
+  style.textContent = 'shreddit-ad-post,[data-adclicklocation],[data-testid="promoted-post"],[slot="ad"]{display:none!important}';
+  (document.head || document.documentElement).appendChild(style);
 })();
 "#;
             let _window = tauri::WebviewWindowBuilder::new(app, "main", WebviewUrl::External(url))
@@ -42,6 +33,7 @@ fn main() {
                 .resizable(true)
                 .decorations(true)
                 .visible(true)
+                .additional_browser_args("--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,OptimizationHints,MediaRouter,Translate --autoplay-policy=no-user-gesture-required --disable-background-networking --disable-component-update --disable-domain-reliability --disk-cache-size=33554432 --media-cache-size=16777216 --js-flags=--max-old-space-size=256")
                 .initialization_script(privacy_script)
                 .on_navigation(|url| {
                     url.scheme() == "https"
