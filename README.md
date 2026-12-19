@@ -1,27 +1,27 @@
-# RedClean
+# redclean
 
-<img src=".github/assets/redclean-preview.png" alt="RedClean application preview" width="960">
+reddit in a small window. windows only.
 
-Reddit as a desktop window, without the browser around it.
-
-A Tauri shell around reddit.com: the system webview does the work, navigation is restricted to Reddit's domains, and a small script hides promoted posts. It is meant to be boring and light, nothing more.
-
-Windows, with WebView2.
-
-## Build
+## run (this)
 
 ```powershell
 cargo build --release
 ```
 
-The binary is `target\release\redclean.exe`.
+this builds the app. the exe is at `target\release\redclean.exe`.
+you need rust and the c++ build tools. webview2 comes with windows 10 and 11.
 
-## Privacy
+## what it does
 
-No tracking of my own. Reddit collects what it collects, according to its policies and your account settings.
+- opens reddit.com in a native window
+- keeps navigation on reddit's own sites
+- hides promoted posts with a small local script
 
-Reddit is a trademark of its owner. Unofficial client, no affiliation.
+## privacy
 
-## License
+no tracking of my own. reddit still collects data as usual.
+unofficial app, not connected to reddit.
 
-MIT, copyright (c) 2026 AKA-CAPTAIN. See [LICENSE](LICENSE).
+## license
+
+mit, copyright (c) 2026 aka-captain
