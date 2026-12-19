@@ -2,14 +2,11 @@
 
 <img src=".github/assets/redclean-preview.png" alt="RedClean application preview" width="960">
 
-A lightweight desktop window for Reddit on Windows.
+Reddit as a desktop window, without the browser around it.
 
-## Features
+A Tauri shell around reddit.com: the system webview does the work, navigation is restricted to Reddit's domains, and a small script hides promoted posts. It is meant to be boring and light, nothing more.
 
-- Native Windows interface
-- Microsoft Edge WebView2
-- Restricted HTTPS navigation
-- Local DOM cleanup for supported promoted containers
+Windows, with WebView2.
 
 ## Build
 
@@ -17,16 +14,14 @@ A lightweight desktop window for Reddit on Windows.
 cargo build --release
 ```
 
-The executable is generated at `target\release\redclean.exe`.
+The binary is `target\release\redclean.exe`.
 
-## Privacy and Trademark
+## Privacy
 
-RedClean does not operate a separate tracking service. Reddit may still collect data according to its policies and account settings.
+No tracking of my own. Reddit collects what it collects, according to its policies and your account settings.
 
-Reddit is a trademark of its respective owner. RedClean is independent and is not affiliated with or endorsed by Reddit.
+Reddit is a trademark of its owner. Unofficial client, no affiliation.
 
 ## License
 
-Copyright (c) 2026 AKA-CAPTAIN
-
-Licensed under the MIT License. See [LICENSE](LICENSE).
+MIT, copyright (c) 2026 AKA-CAPTAIN. See [LICENSE](LICENSE).
